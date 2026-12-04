@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oretty — салон краси у Києві</title>
+  <meta name="description" content="Oretty — салон краси повного циклу у Києві: манікюр, брови та вії, волосся, косметологія, апарати, SPA.">
+  <meta name="theme-color" content="#f5efe8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23f5efe8'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='42' fill='%232b211c'%3EO%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Onest:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="styles.css?v=18">
+  <!-- Стабильная высота экрана (Telegram / Instagram / Google меняют высоту окна при прокрутке) -->
+  <script>(function(){var w=innerWidth,d=document.documentElement,mouse=matchMedia('(hover: hover)').matches;function s(){d.style.setProperty('--vh',innerHeight/100+'px')}s();addEventListener('resize',function(){if(mouse||innerWidth!==w){w=innerWidth;s()}})})();</script>
+</head>
+<body class="is-intro">
+
+  <!-- Интро: «Oretty beauty house» на весь экран, затем улетает в логотип -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__logo logo-mark">
+      <span class="logo-mark__word"><span>O</span><span>r</span><span>e</span><span>t</span><span>t</span><span>y</span></span>
+      <span class="logo-mark__sub">beauty house</span>
+    </div>
+  </div>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="logo logo-mark" aria-label="Oretty beauty house">
+        <span class="logo-mark__word">Oretty</span>
+        <span class="logo-mark__sub">beauty house</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#services" data-i18n="nav.services">Послуги</a>
+        <a href="#devices" data-i18n="nav.devices">Апарати</a>
+        <a href="#prices" data-i18n="nav.prices">Ціни</a>
+        <a href="#team" data-i18n="nav.team">Майстри</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакти</a>
+      </nav>
+      <div class="header__right">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="uk" class="is-active">UA</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a href="#booking" class="btn btn--dark btn--sm header__book" data-i18n="cta.book">Записатися</a>
+        <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mmenu" aria-hidden="true">
+    <nav class="mmenu__nav">
+      <a href="#services"><span><i>01</i><b data-i18n="nav.services">Послуги</b></span></a>
+      <a href="#devices"><span><i>02</i><b data-i18n="nav.devices">Апарати</b></span></a>
+      <a href="#prices"><span><i>03</i><b data-i18n="nav.prices">Ціни</b></span></a>
+      <a href="#team"><span><i>04</i><b data-i18n="nav.team">Майстри</b></span></a>
+      <a href="#contacts"><span><i>05</i><b data-i18n="nav.contacts">Контакти</b></span></a>
+    </nav>
+    <div class="mmenu__foot">
+      <div class="mmenu__pic"><img data-src="1610992015762-45dca7fa3a85" data-w="200" alt=""></div>
+      <div class="mmenu__contacts"><a href="tel:+380000000000">+380 00 000 00 00</a><span>Telegram · Viber · Instagram</span></div>
+    </div>
+    <a href="#booking" class="btn btn--dark" data-i18n="cta.book">Записатися</a>
+  </div>
+
+  <main id="top">
+    <!-- 01 Главный экран -->
+    <section class="hero">
+      <div class="hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="eyebrow__line"></span><span data-i18n="hero.eyebrow">Салон краси · Київ</span></p>
+          <h1 class="hero__title" data-i18n="hero.title" data-split>Краса, що звучить <em>тихо</em></h1>
+          <p class="hero__sub" data-i18n="hero.sub" data-split>Манікюр, брови, косметологія та SPA в одному просторі. Без поспіху — лише ви та ваш час.</p>
+          <div class="hero__cta">
+            <a href="#booking" class="btn btn--dark" data-i18n="cta.book">Записатися</a>
+            <a href="#services" class="btn btn--ghost" data-i18n="cta.services">Усі послуги</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="arch hero-img">
+            <img src="https://images.unsplash.com/photo-1544717304-a2db4a7b16ee?w=1100&q=80&auto=format" alt="" width="1100" height="1650" fetchpriority="high">
+          </figure>
+          <figure class="hero__round hero-img">
+            <img src="https://images.unsplash.com/photo-1610992015762-45dca7fa3a85?w=500&q=80&auto=format" alt="" width="500" height="500">
+          </figure>
+          <div class="badge" aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+              <text><textPath href="#circle" textLength="486" lengthAdjust="spacing">Oretty · beauty house · Kyiv · </textPath></text>
+            </svg>
+            <span class="badge__star">✦</span>
+          </div>
+          <p class="hero__note"><span>01</span><span data-i18n="hero.note">Total beauty — від нігтів до сяйва шкіри</span></p>
+        </div>
+      </div>
+      <a href="#about" class="hero__scroll"><span data-i18n="hero.scroll">Гортайте</span><i></i></a>
+    </section>
+
+    <!-- Бегущая строка с фото -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track"></div>
+    </div>
+
+    <!-- 02 О салоне -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__head">
+          <p class="label" data-reveal><span>02</span><span data-i18n="about.label">Про салон</span></p>
+          <h2 class="h2" data-i18n="about.title" data-split></h2>
+        </div>
+        <figure class="about__img img-reveal">
+          <img data-src="1672983665896-e02f28d14173" data-w="900" alt="" width="900" height="1200">
+        </figure>
+        <div class="about__text">
+          <p data-reveal data-i18n="about.text1"></p>
+          <p data-reveal data-i18n="about.text2"></p>
+          <figure class="about__img2 img-reveal">
+            <img data-src="1540555700478-4be289fbecef" data-w="700" alt="" width="700" height="700">
+          </figure>
+        </div>
+        <ul class="facts">
+          <li data-reveal><b data-i18n="about.f1n">7</b><span data-i18n="about.f1"></span></li>
+          <li data-reveal><b data-i18n="about.f2n">9</b><span data-i18n="about.f2"></span></li>
+          <li data-reveal><b data-i18n="about.f3n">4</b><span data-i18n="about.f3"></span></li>
+          <li data-reveal><b data-i18n="about.f4n">6</b><span data-i18n="about.f4"></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 Услуги: горизонтальная лента «разворотов» -->
+    <section class="services" id="services">
+      <div class="container services__head">
+        <p class="label" data-reveal><span>03</span><span data-i18n="services.label">Послуги</span></p>
+        <h2 class="h2" data-i18n="services.title" data-split></h2>
+        <p class="services__hint" data-reveal></p>
+      </div>
+      <div class="hs">
+        <div class="hs__sticky">
+          <div class="hs__track" id="servicesTrack"></div>
+          <div class="hs__progress"><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Аппараты -->
+    <section class="section devices" id="devices">
+      <div class="container">
+        <div class="sec-head">
+          <p class="label" data-reveal><span>04</span><span data-i18n="devices.label">Апаратна косметологія</span></p>
+          <h2 class="h2" data-i18n="devices.title" data-split></h2>
+        </div>
+        <div class="devices__list" id="devicesList"></div>
+      </div>
+    </section>
+
+    <!-- 05 Цены -->
+    <section class="section prices" id="prices">
+      <div class="container">
+        <div class="sec-head sec-head--row">
+          <div>
+            <p class="label" data-reveal><span>05</span><span data-i18n="prices.label">Ціни</span></p>
+            <h2 class="h2" data-i18n="prices.title" data-split></h2>
+          </div>
+          <p class="sec-head__aside" data-reveal data-i18n="prices.note"></p>
+        </div>
+        <div class="tabs" id="priceTabs" role="tablist"></div>
+        <div class="pricelist" id="priceList"></div>
+      </div>
+    </section>
+
+    <!-- 06 Мастера -->
+    <section class="section team" id="team">
+      <div class="container">
+        <div class="sec-head sec-head--row">
+          <div>
+            <p class="label" data-reveal><span>06</span><span data-i18n="team.label">Майстри</span></p>
+            <h2 class="h2" data-i18n="team.title" data-split></h2>
+          </div>
+          <p class="demo-note" data-reveal data-i18n="team.demo"></p>
+        </div>
+        <div class="team__grid" id="teamGrid"></div>
+      </div>
+    </section>
+
+    <!-- 07 Отзывы -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="sec-head sec-head--row">
+          <div>
+            <p class="label" data-reveal><span>07</span><span data-i18n="reviews.label">Відгуки</span></p>
+            <h2 class="h2" data-i18n="reviews.title" data-split></h2>
+          </div>
+          <p class="demo-note" data-reveal data-i18n="reviews.demo"></p>
+        </div>
+        <div class="reviews__box" data-reveal>
+          <span class="reviews__quote" aria-hidden="true">“</span>
+          <div class="reviews__slides" id="reviewSlides"></div>
+          <div class="reviews__nav">
+            <button type="button" class="round-btn" data-dir="-1" aria-label="Previous">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <span class="reviews__count" id="reviewCount">01 / 03</span>
+            <button type="button" class="round-btn" data-dir="1" aria-label="Next">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 Сертификат -->
+    <section class="section gift" id="gift">
+      <div class="container gift__grid">
+        <div class="gift__card-wrap" data-reveal>
+          <div class="gift-card">
+            <div class="gift-card__top">
+              <span class="logo-mark"><span class="logo-mark__word">Oretty</span><span class="logo-mark__sub">beauty house</span></span>
+              <span class="gift-card__star">✦</span>
+            </div>
+            <div class="gift-card__sum"><span id="giftSum">2 000</span> <small data-i18n="uah">грн</small></div>
+            <div class="gift-card__bottom">
+              <span data-i18n="gift.card">Подарунковий сертифікат</span>
+              <span>№ OR-<span id="giftNo">2000</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="gift__text">
+          <p class="label" data-reveal><span>08</span><span data-i18n="gift.label">Подарунковий сертифікат</span></p>
+          <h2 class="h2" data-i18n="gift.title" data-split></h2>
+          <p data-reveal data-i18n="gift.text"></p>
+          <p class="gift__pick" data-reveal data-i18n="gift.pick"></p>
+          <div class="chips" id="giftChips" data-reveal>
+            <button type="button" data-sum="1000">1 000</button>
+            <button type="button" data-sum="2000" class="is-active">2 000</button>
+            <button type="button" data-sum="3000">3 000</button>
+            <button type="button" data-sum="5000">5 000</button>
+            <button type="button" data-sum="10000">10 000</button>
+          </div>
+          <a href="#booking" class="btn btn--dark" data-reveal data-i18n="gift.btn">Замовити сертифікат</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бренды -->
+    <section class="brands">
+      <p class="brands__label" data-i18n="brands.label">Працюємо на професійній косметиці</p>
+      <div class="brands__marquee">
+        <div class="brands__track">
+          <span>Biologique Recherche</span><i>✦</i><span>HydroPeptide</span><i>✦</i><span>Thalgo</span><i>✦</i><span>Oribe</span><i>✦</i><span>Kydra</span><i>✦</i><span>Luxio</span><i>✦</i><span>PCA Skin</span><i>✦</i><span>Arosha</span><i>✦</i>
+          <span aria-hidden="true">Biologique Recherche</span><i>✦</i><span aria-hidden="true">HydroPeptide</span><i>✦</i><span aria-hidden="true">Thalgo</span><i>✦</i><span aria-hidden="true">Oribe</span><i>✦</i><span aria-hidden="true">Kydra</span><i>✦</i><span aria-hidden="true">Luxio</span><i>✦</i><span aria-hidden="true">PCA Skin</span><i>✦</i><span aria-hidden="true">Arosha</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 Вопросы -->
+    <section class="section faq" id="faq">
+      <div class="container faq__grid">
+        <div class="faq__head">
+          <p class="label" data-reveal><span>09</span><span data-i18n="faq.label">Питання</span></p>
+          <h2 class="h2" data-i18n="faq.title" data-split></h2>
+        </div>
+        <div class="faq__list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- 10 Запись -->
+    <section class="section booking" id="booking">
+      <div class="container booking__grid">
+        <div class="booking__side">
+          <p class="label" data-reveal><span>10</span><span data-i18n="book.label">Запис</span></p>
+          <h2 class="h2" data-i18n="book.title" data-split></h2>
+          <p data-reveal data-i18n="book.text"></p>
+          <div class="messengers" data-reveal>
+            <a href="https://t.me/" target="_blank" rel="noopener" class="msg">Telegram</a>
+            <a href="viber://chat" class="msg">Viber</a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" class="msg">Instagram</a>
+          </div>
+          <figure class="booking__img img-reveal">
+            <img data-src="1790244331202-0ae18434cde2" data-w="800" alt="" width="800" height="600">
+          </figure>
+        </div>
+
+        <form class="form" id="bookForm" novalidate data-reveal>
+          <div class="form__body">
+            <div class="field" data-field="cat">
+              <span class="field__label" data-i18n="book.cat">Напрям</span>
+              <div class="select" data-select="cat"></div>
+              <span class="field__err" data-i18n="book.err"></span>
+            </div>
+            <div class="field" data-field="proc">
+              <span class="field__label" data-i18n="book.proc">Процедура</span>
+              <div class="select" data-select="proc"></div>
+              <span class="field__err" data-i18n="book.err"></span>
+            </div>
+            <div class="field-row">
+              <div class="field" data-field="date">
+                <span class="field__label" data-i18n="book.date">Дата</span>
+                <div class="select select--date" data-select="date"></div>
+                <span class="field__err" data-i18n="book.err"></span>
+              </div>
+              <div class="field" data-field="time">
+                <span class="field__label" data-i18n="book.time">Час</span>
+                <div class="select" data-select="time"></div>
+                <span class="field__err" data-i18n="book.err"></span>
+              </div>
+            </div>
+            <div class="field-row">
+              <label class="field" data-field="name">
+                <span class="field__label" data-i18n="book.name">Ваше ім’я</span>
+                <input class="input" type="text" name="name" autocomplete="name">
+                <span class="field__err" data-i18n="book.err"></span>
+              </label>
+              <label class="field" data-field="phone">
+                <span class="field__label" data-i18n="book.phone">Телефон</span>
+                <input class="input" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+380">
+                <span class="field__err" data-i18n="book.errPhone"></span>
+              </label>
+            </div>
+            <label class="field">
+              <span class="field__label" data-i18n="book.comment">Коментар</span>
+              <textarea class="input input--area" name="comment" rows="1"></textarea>
+            </label>
+            <button type="submit" class="btn btn--dark btn--wide" data-i18n="book.send">Надіслати заявку</button>
+          </div>
+          <div class="form__ok" aria-live="polite">
+            <span class="form__ok-star">✦</span>
+            <h3 data-i18n="book.okTitle">Дякуємо!</h3>
+            <p data-i18n="book.ok"></p>
+            <button type="button" class="btn btn--ghost" id="bookAgain" data-i18n="book.again">Нова заявка</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11 Контакты -->
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__grid">
+        <div class="contacts__info">
+          <p class="label" data-reveal><span>11</span><span data-i18n="contacts.label">Контакти</span></p>
+          <h2 class="h2" data-i18n="contacts.title" data-split></h2>
+          <dl class="contacts__list">
+            <div data-reveal><dt data-i18n="contacts.address">Адреса</dt><dd data-i18n="contacts.addressV"></dd></div>
+            <div data-reveal><dt data-i18n="contacts.hours">Графік</dt><dd data-i18n="contacts.hoursV"></dd></div>
+            <div data-reveal><dt data-i18n="contacts.phone">Телефон</dt><dd><a href="tel:+380000000000">+380 00 000 00 00</a></dd></div>
+            <div data-reveal><dt data-i18n="contacts.write">Написати</dt><dd class="contacts__msg"><a href="https://t.me/" target="_blank" rel="noopener">Telegram</a><a href="viber://chat">Viber</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></dd></div>
+          </dl>
+        </div>
+        <div class="map-wrap" data-reveal>
+          <div id="map" class="map"></div>
+          <p class="map-hint" data-i18n="contacts.map"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал с большим словом -->
+  <footer class="footer">
+    <div class="container footer__top">
+      <p class="footer__tag" data-i18n="footer.tag"></p>
+      <nav class="footer__nav">
+        <a href="#services" data-i18n="nav.services">Послуги</a>
+        <a href="#prices" data-i18n="nav.prices">Ціни</a>
+        <a href="#booking" data-i18n="cta.book">Записатися</a>
+        <a href="#contacts" data-i18n="nav.contacts">Контакти</a>
+      </nav>
+      <a href="#top" class="footer__up" data-i18n="footer.top">Нагору</a>
+    </div>
+    <div class="footer__word" aria-hidden="true"><span>Oretty</span></div>
+    <p class="container footer__rights"><span>© Oretty</span><span data-i18n="footer.rights"></span></p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script src="i18n.js?v=18"></script>
+  <script src="script.js?v=18" defer></script>
+</body>
+</html>
