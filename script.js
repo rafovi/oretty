@@ -565,9 +565,16 @@ if (/[?&]fx=off/.test(location.search)) Object.keys(FX).forEach(function (k) { F
       else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', res, { once: true }); }
     });
   }
-  $$('.hero .hero-img img').forEach(function (img) {
-    whenDecoded(img).then(function () { img.closest('.hero-img').classList.add('is-loaded'); });
-  });
+  // …и только когда оно попало на экран (на телефоне арка и круг ниже первого экрана —
+  // иначе анимация проходит за краем, а при прокрутке фото уже просто стоит).
+  var heroIO = new IntersectionObserver(function (en) {
+    en.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      heroIO.unobserve(e.target);
+      whenDecoded($('img', e.target)).then(function () { e.target.classList.add('is-loaded'); });
+    });
+  }, { threshold: 0.2 });
+  $$('.hero .hero-img').forEach(function (f) { heroIO.observe(f); });
   function heroReady() {
     var imgs = $$('.hero img');
     return Promise.race([Promise.all(imgs.map(imgReady)), new Promise(function (r) { setTimeout(r, 4500); })]);
