@@ -490,15 +490,18 @@ if (/[?&]fx=off/.test(location.search)) Object.keys(FX).forEach(function (k) { F
     ids.forEach(function (id) {
       var img = new Image();
       img.className = 'arch__slide'; img.alt = ''; img.decoding = 'async';
-      img.src = IMG(id, 1000);
+      img.src = IMG(id, innerWidth < 769 ? 700 : 1000);
+      // в смену пускаем только полностью расшифрованное фото — тогда анимация плавная
+      whenDecoded(img).then(function () { if (img.naturalWidth) img.dataset.ok = 1; });
       arch.appendChild(img);
       slides.push(img);
     });
+    slides[0].dataset.ok = 1;
     var cur = 0, z = 2;
     setInterval(function () {
       if (document.hidden) return;
       var next = (cur + 1) % slides.length, img = slides[next];
-      if (!(img.complete && img.naturalWidth)) return; // ещё не загрузилось — ждём следующий раз
+      if (!img.dataset.ok) return; // ещё не загрузилось — ждём следующий раз
       img.classList.remove('is-on');
       img.style.zIndex = ++z;
       void img.offsetWidth; // перезапуск анимации
@@ -553,6 +556,18 @@ if (/[?&]fx=off/.test(location.search)) Object.keys(FX).forEach(function (k) { F
   onScroll();
 
   var intro = $('.intro');
+  // Каждое фото главного экрана показываем, только когда оно реально загрузилось
+  // и расшифровано — иначе на медленном интернете (Telegram) оно «выпрыгивает» без анимации.
+  function whenDecoded(img) {
+    return new Promise(function (res) {
+      function done() { (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(res); }
+      if (img.complete && img.naturalWidth) done();
+      else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', res, { once: true }); }
+    });
+  }
+  $$('.hero .hero-img img').forEach(function (img) {
+    whenDecoded(img).then(function () { img.closest('.hero-img').classList.add('is-loaded'); });
+  });
   function heroReady() {
     var imgs = $$('.hero img');
     return Promise.race([Promise.all(imgs.map(imgReady)), new Promise(function (r) { setTimeout(r, 4500); })]);

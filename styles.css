@@ -53,7 +53,8 @@ figure { margin: 0; }
 
 /* ---------- Логотип (размеры в em — интро и шапка совпадают пропорционально) ---------- */
 .logo-mark { display: inline-flex; align-items: baseline; gap: .3em; white-space: nowrap; }
-.logo-mark__word { display: inline-flex; font: italic 400 1em/1 var(--serif); letter-spacing: -.01em; padding: .1em .06em .16em; margin: -.1em -.06em -.16em; overflow: hidden; }
+.logo-mark__word { display: inline-flex; font: italic 400 1em/1 var(--serif); letter-spacing: -.01em; padding: .1em .06em .34em; margin: -.1em -.06em -.34em; }
+.intro .logo-mark__word { overflow: hidden; }
 .logo-mark__word > span { display: inline-block; }
 .logo-mark__sub { font: 500 .3em/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--ink-soft); }
 .logo { font-size: 34px; }
@@ -89,7 +90,7 @@ figure { margin: 0; }
   pointer-events: none;
 }
 .intro__logo { font-size: min(13vw, 210px); transform-origin: 0 0; will-change: transform; }
-.intro .logo-mark__word > span { transform: translateY(110%); transition: transform 1.1s var(--ease); }
+.intro .logo-mark__word > span { transform: translateY(150%); transition: transform 1.1s var(--ease); }
 .intro .logo-mark__word > span:nth-child(2) { transition-delay: .07s; }
 .intro .logo-mark__word > span:nth-child(3) { transition-delay: .14s; }
 .intro .logo-mark__word > span:nth-child(4) { transition-delay: .21s; }
@@ -493,7 +494,7 @@ html.lock, html.lock body { overflow: hidden; }
 
 /* Фото открываются «шторкой»: обрезаем картинку внутри, а наблюдаем за рамкой */
 .img-reveal img, .hero-img img { clip-path: inset(100% 0 0 0); transform: scale(1.16); transition: clip-path 1.5s var(--ease-io), transform 2.2s var(--ease); }
-.img-reveal.in img, .is-ready .hero-img img { clip-path: inset(0 0 0 0); transform: scale(1); }
+.img-reveal.in img, .is-ready .hero-img.is-loaded img { clip-path: inset(0 0 0 0); transform: scale(1); }
 
 /* Главный экран */
 .eyebrow__line { transform: scaleX(0); transition: transform 1.2s var(--ease) .1s; }
@@ -506,7 +507,7 @@ html.lock, html.lock body { overflow: hidden; }
 .is-ready .hero__cta .btn { opacity: 1; transform: none; }
 .hero__round img { transition-delay: .45s; }
 .hero__round { transform: scale(.6); opacity: 0; transition: transform 1.4s var(--ease) .4s, opacity .6s .4s; }
-.is-ready .hero__round { transform: none; opacity: 1; }
+.is-ready .hero__round.is-loaded { transform: none; opacity: 1; }
 .badge, .hero__note, .hero__scroll { opacity: 0; transform: translateY(20px); transition: opacity 1s var(--ease) 1s, transform 1s var(--ease) 1s; }
 .hero__note { transition-delay: 1.15s; }
 .is-ready .badge, .is-ready .hero__note, .is-ready .hero__scroll { opacity: 1; transform: none; }
@@ -551,7 +552,7 @@ html.lock, html.lock body { overflow: hidden; }
   .header .logo-mark__sub { display: none; }
   /* На телефоне «beauty house» в интро стоит под словом и тает при перелёте */
   .intro__logo { font-size: 25vw; position: relative; }
-  .intro .logo-mark__sub { position: absolute; left: 0; right: 0; top: 100%; margin-top: .55em; text-align: center; font-size: .15em; letter-spacing: .34em; }
+  .intro .logo-mark__sub { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1.5em; text-align: center; font-size: .15em; letter-spacing: .34em; }
   .intro.is-fly .logo-mark__sub { opacity: 0; transition: opacity .35s; transition-delay: 0s; }
   .header__book { display: none; }
 
